@@ -7,6 +7,7 @@ import Spinner from "../Spinner";
 export const Private = () => {
   const [ok, setOk] = useState(false);
   const [auth] = UseAuth();
+  const apiUrl = import.meta.env.VITE_API;
 
   useEffect(() => {
     const authCheck = async () => {
@@ -14,7 +15,7 @@ export const Private = () => {
       console.log("Token being sent:", auth?.token);
 
       try {
-        const res = await axios.get('/api/v1/auth/user-auth', {
+        const res = await axios.get(`${apiUrl}/api/v1/auth/user-auth`, {
           headers: {
             Authorization: `Bearer ${auth?.token}`,
           },
@@ -42,4 +43,3 @@ export const Private = () => {
 
   return ok ? <Outlet /> : <Spinner />;
 };
-

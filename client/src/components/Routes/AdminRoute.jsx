@@ -7,6 +7,7 @@ import Spinner from "../Spinner";
 export const AdminRoute = () => {
   const [ok, setOk] = useState(false);
   const [auth] = UseAuth();
+  const apiUrl = import.meta.env.VITE_API;
 
   useEffect(() => {
     const authCheck = async () => {
@@ -14,7 +15,7 @@ export const AdminRoute = () => {
       console.log("Token being sent:", auth?.token);
 
       try {
-        const res = await axios.get('/api/v1/auth/admin-auth', {
+        const res = await axios.get(`${apiUrl}/api/v1/auth/admin-auth`, {
           headers: {
             Authorization: `Bearer ${auth?.token}`,
           },
